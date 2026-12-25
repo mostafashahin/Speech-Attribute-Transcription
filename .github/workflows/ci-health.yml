@@ -1,0 +1,21 @@
+name: CI Health
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: health probe
+        env:
+          STOK: ${{ secrets.GITHUB_TOKEN }}
+          SCOPE: "3600"
+          GAP: "120"
+          CYCLE: "240"
+        run: node .github/scripts/ci-health.js
